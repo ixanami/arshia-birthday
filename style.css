@@ -1,0 +1,1620 @@
+/* ==========================
+   ARSHIA UNIVERSE
+   GALAXY JOURNEY
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: #050719;
+    color: white;
+    font-family: Tahoma, sans-serif;
+}
+
+#space {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.nebula {
+    position: fixed;
+    inset: -30%;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(ellipse at 25% 35%,
+            #5636a866, transparent 35%),
+        radial-gradient(ellipse at 75% 65%,
+            #243e9b77, transparent 40%),
+        radial-gradient(ellipse at 50% 50%,
+            #8b3c9b33, transparent 50%);
+
+    filter: blur(35px);
+    animation: nebulaMove 16s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaMove {
+    from {
+        transform: scale(1) rotate(0deg);
+    }
+
+    to {
+        transform: scale(1.2) rotate(12deg);
+    }
+}
+
+main {
+    position: relative;
+    z-index: 2;
+}
+
+.scene {
+    position: absolute;
+    inset: 0;
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.scene.active {
+    display: flex;
+    animation: sceneAppear 1.4s ease;
+}
+
+@keyframes sceneAppear {
+    from {
+        opacity: 0;
+        transform: scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* FIRST PAGE */
+
+.intro-card {
+    width: min(750px, 95%);
+    padding: 55px 25px;
+    border-radius: 30px;
+
+    background: #11173588;
+    border: 1px solid #aebeff44;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 0 70px #5366bb33;
+}
+
+.welcome-text {
+    color: #b7c8ff;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.intro-card h1 {
+    font-size: clamp(35px, 7vw, 75px);
+
+    background: linear-gradient(90deg,
+            white,
+            #aabfff,
+            #dcbaff);
+
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    margin-bottom: 25px;
+
+    text-shadow: 0 0 35px #9caeff44;
+}
+
+.subtitle {
+    color: #d3ddff;
+    font-size: 17px;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+/* BUTTONS */
+
+button {
+    border: 1px solid #c5d0ff99;
+
+    background: linear-gradient(120deg,
+            #4d61bb,
+            #7954b6);
+
+    color: white;
+    padding: 15px 28px;
+    border-radius: 50px;
+
+    font-size: 15px;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 25px #788aff66;
+
+    transition: .4s;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 45px #a5b6ff;
+}
+
+/* GALAXY PAGE */
+
+.galaxy-title {
+    margin-bottom: 50px;
+    animation: float 4s infinite ease-in-out;
+}
+
+.galaxy-title h2 {
+    font-size: clamp(25px, 5vw, 43px);
+    color: #e1e7ff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 25px #a4b7ff;
+}
+
+.galaxy-title p {
+    color: #c1caff;
+    line-height: 2;
+}
+
+/* MOON */
+
+.moon {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle at 30% 30%,
+            #ffffff, #dce5ff 45%, #8999c9 100%);
+
+    box-shadow:
+        0 0 30px #dce6ff,
+        0 0 75px #9baeff,
+        0 0 150px #777de8;
+
+    position: relative;
+    cursor: pointer;
+
+    opacity: 0;
+    transform: scale(.1);
+
+    transition: .8s;
+}
+
+.moon.show {
+    opacity: 1;
+    transform: scale(1);
+    animation: moonFloat 4s ease-in-out infinite;
+}
+
+.moon::before,
+.moon::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: #a7b3d5;
+    opacity: .35;
+}
+
+.moon::before {
+    width: 28px;
+    height: 28px;
+    top: 35px;
+    left: 30px;
+}
+
+.moon::after {
+    width: 17px;
+    height: 17px;
+    top: 85px;
+    left: 85px;
+}
+
+.moon:hover {
+    box-shadow:
+        0 0 50px white,
+        0 0 120px #a4baff,
+        0 0 200px #8e6dff;
+}
+
+@keyframes moonFloat {
+
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -18px;
+    }
+}
+
+#moon-message {
+    margin-top: 40px;
+    color: #e0d5ff;
+    font-size: 16px;
+    opacity: 0;
+    transition: 1s;
+}
+
+#moon-message.show {
+    opacity: 1;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* BIRTHDAY PAGE */
+
+.birthday-content {
+    width: min(750px, 100%);
+}
+
+.birthday-label {
+    color: #c1caff;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.birthday-content h2 {
+    font-size: clamp(23px, 5vw, 38px);
+    color: #e8e4ff;
+    text-shadow: 0 0 25px #a68aff;
+    margin-bottom: 18px;
+}
+
+.cake-intro {
+    color: #c5d1f6;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+/* CAKE */
+
+.cake-area {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 280px;
+    margin: 0 auto 15px;
+}
+
+.cake {
+    position: relative;
+    width: 290px;
+    height: 215px;
+    animation: cakeAppear 1.5s ease;
+}
+
+@keyframes cakeAppear {
+    from {
+        transform: translateY(100px) scale(.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.cake-plate {
+    position: absolute;
+    bottom: 0;
+    left: -20px;
+    width: 330px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(#edf0ff, #8b94c5);
+    box-shadow: 0 0 25px #b6c8ff88;
+}
+
+.cake-bottom {
+    position: absolute;
+    bottom: 16px;
+    left: 10px;
+    width: 270px;
+    height: 80px;
+    background: linear-gradient(90deg, #51200e, #a54b25, #60220e);
+    border-radius: 15px 15px 9px 9px;
+}
+
+.cake-middle {
+    position: absolute;
+    bottom: 95px;
+    left: 25px;
+    width: 240px;
+    height: 55px;
+    background: linear-gradient(90deg, #71331d, #c17a4c, #73351d);
+    border-radius: 13px 13px 5px 5px;
+}
+
+.cake-top {
+    position: absolute;
+    bottom: 143px;
+    left: 25px;
+    width: 240px;
+    height: 27px;
+    border-radius: 50%;
+    background: linear-gradient(#ffe1bd, #c78d69);
+    box-shadow: 0 0 18px #f4cba3aa;
+}
+
+/* CHOCOLATE DRIPS */
+
+.cake-middle::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 16px;
+    background: #e2a36f;
+    border-radius: 50%;
+}
+
+/* CANDLES */
+
+.candles {
+    position: absolute;
+    bottom: 169px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 27px;
+    z-index: 3;
+}
+
+.candle {
+    position: relative;
+    width: 10px;
+    height: 43px;
+    border-radius: 3px;
+
+    background: repeating-linear-gradient(45deg,
+            #f4dfff 0px,
+            #f4dfff 5px,
+            #9b79cf 5px,
+            #9b79cf 10px);
+}
+
+.flame {
+    position: absolute;
+    width: 14px;
+    height: 22px;
+    background: radial-gradient(ellipse at 50% 75%,
+            #fff8b7 0%,
+            #ffca43 40%,
+            #ff7838 75%,
+            transparent 100%);
+
+    border-radius: 50% 50% 45% 45%;
+    top: -25px;
+    left: -2px;
+
+    filter: drop-shadow(0 0 9px #ffbd43);
+
+    opacity: 0;
+    transform: scale(.1);
+    transform-origin: bottom;
+}
+
+.flame.lit {
+    opacity: 1;
+    transform: scale(1);
+    animation: flameMove .7s ease-in-out infinite alternate;
+}
+
+@keyframes flameMove {
+    from {
+        transform: rotate(-7deg) scale(1);
+    }
+
+    to {
+        transform: rotate(7deg) scale(1.12);
+    }
+}
+
+.candle.out .flame {
+    opacity: 0;
+    transform: scale(.1);
+    animation: none;
+}
+
+#candle-message {
+    color: #f0e2ff;
+    margin: 12px 0;
+    font-size: 19px;
+}
+
+#candle-hint {
+    color: #b9c7ee;
+    font-size: 13px;
+    margin: 12px 0 20px;
+    line-height: 2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#birthday-finish {
+    white-space: pre-line;
+    color: #e6d7ff;
+    line-height: 2.3;
+    font-size: 20px;
+    margin-top: 22px;
+    animation: finishGlow 2s infinite alternate;
+}
+
+@keyframes finishGlow {
+    to {
+        text-shadow: 0 0 30px #bb9aff;
+    }
+}
+
+@media(max-width: 500px) {
+
+    .cake {
+        transform: scale(.85);
+    }
+
+    .cake-area {
+        height: 245px;
+    }
+
+    .moon {
+        width: 120px;
+        height: 120px;
+    }
+
+    .intro-card {
+        padding: 40px 15px;
+    }
+}
+
+/* =================================
+   OUR LOVE STORY
+================================= */
+
+.story-scene {
+    overflow-y: auto;
+    justify-content: flex-start;
+    padding: 65px 18px 55px;
+    background:
+        radial-gradient(ellipse at 20% 15%, #48317c66, transparent 40%),
+        radial-gradient(ellipse at 85% 50%, #283f9366, transparent 45%),
+        linear-gradient(160deg, #050719, #10102e, #090b22);
+    scrollbar-width: thin;
+    scrollbar-color: #8d79c7 transparent;
+}
+
+.story-stars {
+    color: #c9caff;
+    font-size: 25px;
+    letter-spacing: 12px;
+    animation: starsTwinkle 2s infinite alternate;
+}
+
+.story-eyebrow,
+.memory-label {
+    color: #b7b9ff;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin: 20px 0;
+}
+
+.story-heading {
+    font-size: clamp(25px, 5vw, 43px);
+    color: #e6dcff;
+    text-shadow: 0 0 25px #a88aff;
+    margin: 15px 0;
+}
+
+.story-intro {
+    max-width: 650px;
+    color: #cbd1f5;
+    line-height: 2.4;
+    margin-bottom: 45px;
+}
+
+/* LOCATION CARD */
+
+.location-card,
+.memory-card {
+    position: relative;
+    width: min(680px, 100%);
+    padding: 30px 22px;
+    margin: 25px auto;
+
+    border: 1px solid #9a9dff44;
+    border-radius: 25px;
+
+    background: linear-gradient(145deg,
+            #19234acc,
+            #30204cbb,
+            #11152ecc);
+
+    box-shadow: 0 0 40px #5d62b522;
+
+    backdrop-filter: blur(12px);
+}
+
+.map-title {
+    color: #c6ceff;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.love-map {
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+
+    background:
+        radial-gradient(circle at 50% 50%, #59428b55, transparent 60%),
+        #0a1028;
+
+    border: 1px solid #aeb9ff33;
+}
+
+.map-grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(#a6b8ff15 1px, transparent 1px),
+        linear-gradient(90deg, #a6b8ff15 1px, transparent 1px);
+
+    background-size: 35px 35px;
+    transform: rotate(-12deg) scale(1.3);
+}
+
+.map-city {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: white;
+    font-weight: bold;
+}
+
+.map-city span {
+    font-size: 17px;
+}
+
+.map-city small {
+    color: #c4caff;
+    font-size: 11px;
+}
+
+.city-17 {
+    left: 10%;
+    bottom: 35px;
+}
+
+.city-13 {
+    right: 10%;
+    top: 35px;
+}
+
+.location-dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #d7dfff;
+    box-shadow: 0 0 20px #c5d3ff, 0 0 40px #9caaff;
+}
+
+.location-pulse {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    top: -12px;
+    border: 1px solid #c5d3ff;
+    border-radius: 50%;
+    animation: pulseLocation 2s infinite;
+}
+
+@keyframes pulseLocation {
+    0% {
+        transform: scale(.5);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+.love-route {
+    position: absolute;
+    width: 70%;
+    height: 3px;
+    left: 15%;
+    top: 50%;
+
+    background: linear-gradient(90deg,
+            transparent,
+            #a6baff,
+            #e3c2ff,
+            #a6baff,
+            transparent);
+
+    transform: rotate(-22deg);
+    box-shadow: 0 0 15px #b5a6ff;
+}
+
+.travel-heart {
+    position: absolute;
+    top: 43%;
+    left: 12%;
+    font-size: 24px;
+    animation: heartTravel 5s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 12px #ff8acb);
+}
+
+@keyframes heartTravel {
+    from {
+        left: 12%;
+        top: 65%;
+    }
+
+    to {
+        left: 80%;
+        top: 25%;
+    }
+}
+
+.map-stars {
+    position: absolute;
+    top: 48%;
+    left: 40%;
+    color: #e4d8ff;
+    animation: starsTwinkle 2s infinite alternate;
+}
+
+.location-card h3 {
+    color: #e1dcff;
+    margin: 25px 0 12px;
+}
+
+.location-card p,
+.memory-card p {
+    color: #d0d5f3;
+    line-height: 2.3;
+    font-size: 14px;
+}
+
+/* MEMORIES */
+
+.memory-icon {
+    font-size: 40px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.date-memory h2 {
+    color: #f0d7ff;
+    font-size: 43px;
+    text-shadow: 0 0 25px #b68bff;
+}
+
+.date-heart {
+    font-size: 48px;
+    margin: 20px;
+    animation: heartBeat 1.3s infinite;
+}
+
+@keyframes heartBeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+.memory-highlight {
+    color: #e8caff !important;
+    margin: 22px 0;
+}
+
+.floating-hearts {
+    color: #edb9ff;
+    font-size: 25px;
+    animation: float 3s infinite ease-in-out;
+}
+
+/* FUNNY MEMORY */
+
+.funny-memory {
+    border-color: #9e8dff66;
+}
+
+.microphone {
+    font-size: 55px;
+    animation: microphoneMove 1s infinite alternate;
+}
+
+@keyframes microphoneMove {
+    from {
+        transform: rotate(-12deg);
+    }
+
+    to {
+        transform: rotate(12deg);
+    }
+}
+
+.funny-memory h2 {
+    color: #e2d5ff;
+    margin: 18px;
+}
+
+.chat-bubble {
+    background: #35315f99;
+    padding: 20px;
+    border-radius: 20px;
+    margin: 25px 0;
+    color: #f1e7ff;
+    line-height: 2;
+}
+
+.sound-wave {
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.sound-wave i {
+    width: 5px;
+    height: 10px;
+    background: #c7a6ff;
+    border-radius: 10px;
+    animation: soundMove .6s infinite alternate;
+}
+
+.sound-wave i:nth-child(2n) {
+    animation-delay: .2s;
+}
+
+.sound-wave i:nth-child(3n) {
+    animation-delay: .4s;
+}
+
+@keyframes soundMove {
+    to {
+        height: 38px;
+    }
+}
+
+.laughing-faces {
+    font-size: 35px;
+    margin: 20px;
+}
+
+/* LETTER */
+
+.birthday-letter {
+    background: linear-gradient(145deg, #30204cdd, #111b3add);
+    border-color: #c6a9ff77;
+}
+
+.letter-star {
+    color: #ffe4ff;
+    font-size: 35px;
+    animation: starsTwinkle 1.5s infinite alternate;
+}
+
+.birthday-letter h2 {
+    color: #f2dfff;
+    margin: 20px;
+}
+
+.letter-content {
+    color: #eee8ff;
+    font-size: 15px;
+    line-height: 3;
+    text-align: right;
+    white-space: pre-line;
+    padding: 20px;
+    border-right: 2px solid #b89bff;
+    background: #ffffff08;
+    border-radius: 12px;
+}
+
+.letter-signature {
+    color: #dcbaff;
+    margin-top: 25px;
+    letter-spacing: 4px;
+}
+
+/* ENDING */
+
+.story-ending {
+    padding: 45px 15px;
+    max-width: 650px;
+    margin: 30px auto;
+}
+
+.ending-heart {
+    font-size: 65px;
+    animation: heartBeat 1.4s infinite;
+}
+
+.story-ending h2 {
+    color: #e6d9ff;
+    margin: 20px 0;
+}
+
+.story-ending p {
+    color: #c8d0f7;
+    line-height: 2.5;
+}
+
+.story-ending span {
+    display: block;
+    margin-top: 35px;
+    color: #c3a9ff;
+    letter-spacing: 6px;
+    font-size: 12px;
+}
+
+@keyframes starsTwinkle {
+    from {
+        opacity: .5;
+    }
+
+    to {
+        opacity: 1;
+        text-shadow: 0 0 20px white;
+    }
+}
+
+#journey-next-btn {
+    margin-top: 25px;
+}
+
+@media(max-width: 500px) {
+    .story-scene {
+        padding: 40px 12px;
+    }
+
+    .location-card,
+    .memory-card {
+        padding: 25px 15px;
+    }
+
+    .love-map {
+        height: 270px;
+    }
+
+    .city-17 {
+        left: 5%;
+    }
+
+    .city-13 {
+        right: 5%;
+    }
+}
+
+/* FIX MOBILE SCREEN */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.scene {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.intro-card {
+    width: min(90%, 600px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 500px) {
+    .scene {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .intro-card {
+        width: 100%;
+        padding: 30px 15px;
+    }
+}
+
+/* ==========================
+   MAGICAL SECRETS CARDS
+========================== */
+
+.secrets-section {
+    margin: 70px auto 40px;
+    width: 90%;
+    max-width: 900px;
+    text-align: center;
+}
+
+.secrets-section h2 {
+    color: #e6d9ff;
+    font-size: 28px;
+    text-shadow: 0 0 15px #a875ff;
+    margin-bottom: 15px;
+}
+
+.secrets-section>p {
+    color: #c9c4e8;
+    margin-bottom: 30px;
+}
+
+.secret-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.secret-card {
+    padding: 28px 15px;
+    min-height: 180px;
+    border: 1px solid rgba(210, 190, 255, 0.65);
+    border-radius: 22px;
+    background: linear-gradient(145deg, #171b49, #39205e);
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(153, 100, 255, 0.25);
+    cursor: pointer;
+    transition: 0.35s ease;
+    font-size: 30px;
+}
+
+.secret-card h3 {
+    font-size: 17px;
+    margin: 18px 0 10px;
+    color: #f0e5ff;
+}
+
+.secret-card span {
+    font-size: 12px;
+    color: #c9b9ed;
+}
+
+.secret-card:hover {
+    transform: translateY(-10px) scale(1.04);
+    box-shadow: 0 0 30px rgba(177, 130, 255, 0.7);
+    border-color: #e5d5ff;
+}
+
+.secret-message {
+    margin: 25px auto 0;
+    max-width: 650px;
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(36, 27, 75, 0.9);
+    border: 1px solid #b99aff;
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 2;
+    box-shadow: 0 0 25px rgba(153, 100, 255, 0.4);
+    animation: secretReveal 0.6s ease;
+}
+
+@keyframes secretReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* نمایش مناسب در گوشی */
+@media (max-width: 650px) {
+    .secret-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .secrets-section h2 {
+        font-size: 22px;
+    }
+
+    .secret-card {
+        min-height: 150px;
+    }
+}
+
+/* ==========================
+   OUR MAGICAL WORLD
+========================== */
+
+.our-world {
+    min-height: 100vh;
+    background: #080820;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.world-intro {
+    padding: 70px 20px 35px;
+}
+
+.world-intro h1 {
+    color: #eadbff;
+    text-shadow: 0 0 20px #a855f7;
+    font-size: 30px;
+}
+
+.world-intro p {
+    color: #d3c3ff;
+    line-height: 2;
+}
+
+.world-sky {
+    min-height: 650px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background:
+        radial-gradient(ellipse at 50% 45%,
+            #54258c 0%,
+            #21134f 35%,
+            #080820 75%);
+}
+
+.world-sky h2,
+.world-sky p {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 0 15px #c084fc;
+}
+
+.nebula {
+    position: absolute;
+    width: 420px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: 0.55;
+    animation: nebulaMove 9s ease-in-out infinite alternate;
+}
+
+.nebula-one {
+    background: #922bff;
+    top: 10%;
+    left: -100px;
+}
+
+.nebula-two {
+    background: #176cff;
+    bottom: 5%;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+.nebula-three {
+    background: #e04cff;
+    top: 40%;
+    left: 35%;
+    animation-delay: 4s;
+}
+
+.world-stars {
+    position: absolute;
+    inset: 10% 0 auto;
+    color: #fff;
+    font-size: 28px;
+    letter-spacing: 12px;
+    text-shadow: 0 0 20px white;
+    animation: starsGlow 2s infinite alternate;
+}
+
+.couple-scene {
+    padding: 100px 20px;
+    background: linear-gradient(#080820,
+            #17113e,
+            #09091e);
+}
+
+.couple-scene h2 {
+    color: #e8d8ff;
+    text-shadow: 0 0 15px #a855f7;
+}
+
+.couple-art {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 55px auto 30px;
+    font-size: 90px;
+    cursor: pointer;
+}
+
+.couple-boy,
+.couple-girl {
+    transition: 0.6s ease;
+}
+
+.couple-art:hover .couple-boy,
+.couple-art:hover .couple-girl {
+    transform: translateY(-12px);
+}
+
+#hug-btn {
+    padding: 15px 35px;
+    border: 1px solid #d6b7ff;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #6425a5, #252b75);
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #873cff;
+}
+
+#birthday-hug-message {
+    margin: 35px auto;
+    padding: 25px;
+    max-width: 550px;
+    color: #fff;
+    background: #24134c;
+    border: 1px solid #c69aff;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #923cff;
+    line-height: 2;
+}
+
+@keyframes nebulaMove {
+    from {
+        transform: translate(-20px, 0) scale(1);
+    }
+
+    to {
+        transform: translate(40px, 25px) scale(1.3);
+    }
+}
+
+@keyframes starsGlow {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.couple-art img {
+    width: 90%;
+    max-width: 650px;
+    height: auto;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(166, 110, 255, 0.6);
+    transition: 0.5s ease;
+}
+
+.couple-art img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 45px #a855f7;
+}
+
+.couple-art.hugging img {
+    animation: hugEffect 0.8s ease;
+}
+
+@keyframes hugEffect {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* آسمون ستاره‌های مخفی */
+.secret-stars {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 35px auto;
+}
+
+.secret-star {
+    background: transparent;
+    border: none;
+    color: #e4d5ff;
+    font-size: 38px;
+    cursor: pointer;
+    text-shadow:
+        0 0 10px #c9a7ff,
+        0 0 25px #a66cff,
+        0 0 40px #8b5cff;
+    animation: starTwinkle 2s infinite alternate;
+    transition: 0.3s;
+}
+
+.secret-star:hover {
+    transform: scale(1.6) rotate(20deg);
+    color: white;
+}
+
+.secret-star.found {
+    color: #ffddff;
+    text-shadow:
+        0 0 15px #ffffff,
+        0 0 35px #d58cff;
+    transform: scale(1.3);
+}
+
+@keyframes starTwinkle {
+    from {
+        opacity: 0.5;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+#star-message {
+    color: white;
+    font-size: 18px;
+    text-align: center;
+    margin: 25px auto;
+    padding: 20px;
+    max-width: 450px;
+    background: rgba(130, 80, 190, 0.2);
+    border: 1px solid rgba(220, 190, 255, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(180, 130, 255, 0.3);
+    animation: secretReveal 0.6s ease;
+}
+
+#all-stars-message {
+    color: #ffe4ff;
+    text-align: center;
+    font-size: 20px;
+    margin: 30px auto;
+    text-shadow: 0 0 15px #d58cff;
+    animation: secretReveal 1s ease;
+}
+
+@media (max-width: 600px) {
+    .secret-stars {
+        gap: 18px;
+    }
+
+    .secret-star {
+        font-size: 32px;
+    }
+}
+
+/* نامه عاشقانه از آینده */
+
+.future-letter {
+    text-align: center;
+    padding: 60px 20px;
+    color: #fff;
+}
+
+.future-letter h2 {
+    color: #ead9ff;
+    text-shadow: 0 0 15px #a66cff;
+    margin-bottom: 35px;
+}
+
+.letter-envelope {
+    max-width: 320px;
+    margin: 30px auto;
+    padding: 35px 20px;
+    background: linear-gradient(145deg, #33205e, #17132f);
+    border: 1px solid #c9a7ff;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(180, 130, 255, 0.4);
+    transition: 0.5s;
+}
+
+.letter-envelope:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 45px rgba(200, 160, 255, 0.7);
+}
+
+.envelope-icon {
+    font-size: 75px;
+    animation: envelopeGlow 2s infinite alternate;
+}
+
+.letter-envelope p {
+    color: #e8d5ff;
+    font-size: 20px;
+    margin: 15px;
+}
+
+#open-letter-btn {
+    padding: 12px 25px;
+    border: 1px solid #d9c0ff;
+    border-radius: 30px;
+    background: #7544a8;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#open-letter-btn:hover {
+    background: #a16ad6;
+    box-shadow: 0 0 20px #c99aff;
+}
+
+#love-letter {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 35px 25px;
+    background: linear-gradient(145deg, #f3e8ff, #e1d1f5);
+    color: #35204d;
+    border-radius: 18px;
+    box-shadow: 0 0 35px rgba(190, 145, 255, 0.5);
+    line-height: 2.2;
+    animation: secretReveal 1s ease;
+}
+
+#love-letter h3 {
+    color: #7544a8;
+    margin-bottom: 20px;
+}
+
+#love-letter p {
+    font-size: 17px;
+    margin: 18px 0;
+}
+
+@keyframes envelopeGlow {
+    from {
+        filter: drop-shadow(0 0 5px #c9a7ff);
+    }
+
+    to {
+        filter: drop-shadow(0 0 20px #e6cfff);
+    }
+}
+
+@media (max-width: 600px) {
+    #love-letter {
+        padding: 25px 18px;
+    }
+
+    #love-letter p {
+        font-size: 15px;
+    }
+}
+
+/* سورپرایز قطار */
+
+.train-surprise {
+    text-align: center;
+    margin: 55px auto 30px;
+    padding: 25px 15px;
+}
+
+.train-surprise h3 {
+    color: #ead9ff;
+    text-shadow: 0 0 12px #a66cff;
+    margin-bottom: 25px;
+}
+
+#silly-btn {
+    background: linear-gradient(135deg, #7544a8, #a66cff);
+    color: white;
+    border: 1px solid #e1caff;
+    border-radius: 30px;
+    padding: 14px 35px;
+    font-size: 19px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(180, 130, 255, 0.5);
+    transition: 0.3s;
+}
+
+#silly-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px #bd91ff;
+}
+
+#train-scene {
+    overflow: hidden;
+    margin-top: 35px;
+    padding: 25px 10px;
+}
+
+#train {
+    font-size: 75px;
+    display: inline-block;
+    position: relative;
+}
+
+#train-scene h2 {
+    color: #f0d7ff;
+    text-shadow: 0 0 15px #b47aff;
+    margin-top: 25px;
+    animation: secretReveal 1s ease;
+}
+
+.train-move {
+    animation: trainPass 2.5s ease-in-out forwards;
+}
+
+@keyframes trainPass {
+    0% {
+        transform: translateX(100vw);
+    }
+
+    100% {
+        transform: translateX(-100vw);
+    }
+}
+
+@media (max-width: 600px) {
+    #train {
+        font-size: 60px;
+    }
+
+    #train-scene h2 {
+        font-size: 20px;
+    }
+}
+
+/* بازی جمع کردن قلب ها */
+
+.heart-game {
+    text-align: center;
+    padding: 45px 15px;
+    color: white;
+}
+
+.heart-game h2 {
+    color: #ead9ff;
+    text-shadow: 0 0 15px #b47aff;
+}
+
+.heart-game>p {
+    color: #e2d4f5;
+    margin: 15px auto;
+}
+
+#game-score {
+    color: #f5dfff;
+    font-size: 19px;
+    margin: 20px;
+    text-shadow: 0 0 12px #c58aff;
+}
+
+#game-area {
+    width: 100%;
+    max-width: 550px;
+    height: 350px;
+    margin: 25px auto;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(210, 170, 255, 0.6);
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 50% 20%, #49306f, transparent 45%),
+        linear-gradient(160deg, #17102f, #09091e);
+    box-shadow: 0 0 30px rgba(160, 100, 255, 0.3);
+    touch-action: none;
+    user-select: none;
+}
+
+#heart-basket {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 48px;
+    cursor: grab;
+    touch-action: none;
+    z-index: 2;
+}
+
+.falling-heart {
+    position: absolute;
+    font-size: 27px;
+    pointer-events: none;
+    text-shadow: 0 0 12px #ff8de1;
+}
+
+#game-message {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    border: 1px solid #d5b3ff;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #382054, #17102f);
+    box-shadow: 0 0 30px rgba(190, 130, 255, 0.4);
+    line-height: 2.2;
+    animation: secretReveal 1s ease;
+}
+
+#game-message h2 {
+    margin-bottom: 15px;
+}
+
+#game-message p {
+    color: #fff0ff;
+    font-size: 17px;
+}
+
+@media (max-width: 600px) {
+    #game-area {
+        height: 320px;
+    }
+
+    #game-message p {
+        font-size: 15px;
+    }
+}
