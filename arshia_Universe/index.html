@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Arshia Universe | Birthday Journey</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- آسمان و ستاره ها -->
+    <canvas id="space"></canvas>
+
+    <div class="nebula"></div>
+
+    <main>
+
+        <!-- صفحه اول -->
+        <section id="welcome" class="scene active">
+
+            <div class="intro-card">
+
+                <p class="welcome-text">
+                    WELCOME TO YOUR UNIVERSE
+                </p>
+
+                <h1>Happy Birthday Arshia</h1>
+
+                <p class="subtitle">
+                    یک جهان کامل، فقط برای تو ساخته شده...
+                </p>
+
+                <button id="enter-btn">
+                    ورود به دنیای جادویی من ✨
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- صفحه کهکشان و ماه -->
+        <section id="galaxy" class="scene">
+
+            <div class="galaxy-title">
+                <h2>سفر جادویی تو آغاز شده...</h2>
+
+                <p>
+                    در میان میلیون‌ها ستاره،
+                    یک سیاره منتظر توست.
+                </p>
+            </div>
+
+            <div id="moon" class="moon" title="روی ماه کلیک کن">
+                <div class="moon-light"></div>
+            </div>
+
+            <p id="moon-message">
+                برای ادامه سفر، روی ماه کلیک کن 🌙
+            </p>
+
+        </section>
+
+
+        <!-- صفحه تولد -->
+        <section id="birthday" class="scene">
+
+            <div class="birthday-content">
+
+                <p class="birthday-label">
+                    A SPECIAL MOMENT FOR YOU
+                </p>
+
+                <h2>این لحظه فقط مال توئه، ارشیا ❤️</h2>
+
+                <p class="cake-intro">
+                    یه آرزو کن، چون امشب آسمون به احترام تو روشنه...
+                </p>
+
+                <!-- کیک -->
+                <div class="cake-area">
+
+                    <div class="cake">
+
+                        <!-- شمع ها -->
+                        <div class="candles" id="candles">
+
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="cake-top"></div>
+
+                        <div class="cake-middle"></div>
+
+                        <div class="cake-bottom"></div>
+
+                        <div class="cake-plate"></div>
+
+                    </div>
+
+                </div>
+
+                <h3 id="candle-message">
+                    شمع‌های آرزوهات رو روشن کن... 🕯️
+                </h3>
+
+                <p id="candle-hint">
+                    کمی صبر کن تا شمع‌ها روشن بشن.
+                </p>
+
+                <button id="blow-btn" class="hidden">
+                    فوت کردن شمع‌ها 🎂
+                </button>
+
+                <p id="birthday-finish" class="hidden">
+                    تولدت مبارک بالشت من! ❤️
+
+                    امیدوارم تمام آرزوهات به حقیقت تبدیل بشن.
+                </p>
+
+                <button id="journey-next-btn" class="hidden" onclick="showScene('love-story')">
+                    ادامه داستان ما ❤️
+                </button>
+            </div>
+
+        </section>
+        <section id="love-story" class="scene story-scene">
+            <div class="birthday-letter">
+                <div class="letter-content">
+                    نمی‌دونم خودت چقدر می‌دونی
+                    که چقدر دوست‌داشتنی هستی،
+                    اما امیدوارم همیشه بدونی
+                    که برای من چقدر عزیزی.
+
+                    امیدوارم سال جدید زندگیت پر از
+                    اتفاق‌های قشنگ، موفقیت، آرامش،
+                    خنده‌های از ته دل و رسیدن به آرزوهات باشه.
+
+                    و امیدوارم من هم بتونم
+                    توی خیلی از این روزهای قشنگ کنارت باشم.
+
+                    تولدت مبارک، شکلات من.
+
+                    با تمام قلبم،
+                    از طرف کسی که خیلی دوستت داره. ❤️
+
+                </div>
+
+                <div class="letter-signature">
+                    YOUR GIRL ♡
+                </div>
+
+            </div>
+            <!-- سه راز درباره ارشیا -->
+            <div class="secrets-section">
+
+                <h2>سه راز درباره تو، ارشیای من 💜</h2>
+
+                <p>روی هر کارت کلیک کن تا رازش رو بفهمی...</p>
+
+                <div class="secret-cards">
+
+                    <button class="secret-card" data-secret="secret-1">
+                        🧸
+                        <h3>چرا بالشت منی؟</h3>
+                        <span>کلیک کن تا بفهمی...</span>
+                    </button>
+
+                    <button class="secret-card" data-secret="secret-2">
+                        🍫
+                        <h3>چرا شکلات منی؟</h3>
+                        <span>کلیک کن تا بفهمی...</span>
+                    </button>
+
+                    <button class="secret-card" data-secret="secret-3">
+                        😂
+                        <h3>از کله‌فرفری تا بازکات!</h3>
+                        <span>کلیک کن تا بفهمی...</span>
+                    </button>
+
+                </div>
+
+                <div id="secret-1" class="secret-message hidden">
+                    چون خیلی نرم و گوگولی هستی! 🥹
+                </div>
+
+                <div id="secret-2" class="secret-message hidden">
+                    چون عاشق رنگ پوستتم و مثل شکلاته! 🤎
+                </div>
+
+                <div id="secret-3" class="secret-message hidden">
+                    یه روزی کله‌فرفری من بودی، با اون موهای فر...
+                    حالا بازکات کردی، ولی هنوز همون شکلات
+                    خوشگل و دوست‌داشتنی منی! 🤎
+                </div>
+
+            </div>
+            <div class="story-ending">
+
+                <div class="ending-heart">💜</div>
+
+                <h2>این فقط شروع داستان ماست...</h2>
+
+                <p>
+                    از منطقه ۱۷ تا منطقه ۱۳،
+                    از ۱۰ بهمن تا تمام روزهایی که هنوز نرسیدن...
+                </p>
+
+                <p>
+                    من هنوز کلی حرف نگفته،
+                    خاطره و سورپرایز برای تو دارم.
+                </p>
+
+                <span>TO BE CONTINUED...</span>
+                <button id="enter-world-btn">
+                    بریم به دنیامون؟ 💜
+                </button>
+            </div>
+
+        </section>
+
+        <!-- دنیای دونفره ما -->
+        <section id="our-world" class="scene our-world">
+
+            <div class="world-intro">
+                <h1>به دنیای دونفره‌مون خوش اومدی 💜</h1>
+                <p>یه گوشه از این جهان، فقط برای من و توئه...</p>
+            </div>
+
+            <div class="world-sky">
+                <div class="nebula nebula-one"></div>
+                <div class="nebula nebula-two"></div>
+                <div class="nebula nebula-three"></div>
+
+                <div class="world-stars">✦　·　✧　·　✦　·　✧</div>
+                <div class="secret-stars">
+
+                    <button class="secret-star" data-star="1">✦</button>
+                    <button class="secret-star" data-star="2">✧</button>
+                    <button class="secret-star" data-star="3">✦</button>
+                    <button class="secret-star" data-star="4">✧</button>
+                    <button class="secret-star" data-star="5">✦</button>
+
+                </div>
+
+                <div id="star-message" class="hidden">
+                    <p id="star-message-text"></p>
+                </div>
+
+                <div id="all-stars-message" class="hidden">
+                    تمام ستاره‌های آسمونم رو پیدا کردی...
+                    <p>ولی قشنگ‌ترین ستاره‌ی زندگی من خودتی، ارشیا! 💜</p>
+                </div>
+
+                <h2>جایی میان میلیون‌ها ستاره...</h2>
+                <p>قشنگ‌ترین جای جهان، کنار توئه.</p>
+            </div>
+            <div class="future-letter">
+
+                <h2>یه نامه از قلب من برای تو...</h2>
+
+                <div class="letter-envelope" id="letter-envelope">
+                    <div class="envelope-icon">💌</div>
+                    <p>برای شکلات من</p>
+                    <button id="open-letter-btn">
+                        نامه‌ات رو باز کن
+                    </button>
+                </div>
+
+                <div id="love-letter" class="hidden">
+
+                    <h3>ارشیا جانم...</h3>
+
+                    <p>می‌دونی چرا انتخابت کردم؟</p>
+
+                    <p>
+                        چون از بین تمام پسرهایی که برای آشنایی جلو می‌اومدن،
+                        تو با بقیه فرق داشتی. یه آدم گوگولی، دل‌پاک و ساده بودی؛
+                        یه چیزی توی وجودت بود که باعث شد دلم تو رو انتخاب کنه.
+                    </p>
+
+                    <p>
+                        اما بعد از اینکه بیشتر شناختمت، فهمیدم چقدر آدم قوی‌ای هستی.
+                        فهمیدم پشت اون ظاهر گوگولی، یه قلب پر از احساسات پاک و قشنگ وجود داره.
+                    </p>
+
+                    <p>
+                        شاید اولش فقط متفاوت بودنت توجهم رو جلب کرد،
+                        اما هرچی بیشتر شناختمت، بیشتر فهمیدم انتخابم چقدر برام ارزشمنده.
+                    </p>
+
+                    <p>
+                        خوشحالم که تو رو انتخاب کردم، شکلات من.
+                    </p>
+
+                    <h3>تولدت مبارک، قشنگ‌ترین انتخاب قلبم.</h3>
+
+                    <p>با تمام عشق من ❤️</p>
+
+                </div>
+                <div class="train-surprise">
+
+                    <h3>یه چیزی هم می‌خوام بهت بگم...</h3>
+
+                    <button id="silly-btn">
+                        خیلی احمقی
+                    </button>
+
+                    <div id="train-scene" class="hidden">
+
+                        <div id="train">🚂</div>
+
+                        <h2>چون خودتو پرت کردی جلوی قطارررر!</h2>
+
+                    </div>
+
+                </div>
+            </div>
+            <!-- بازی جمع کردن قلب ها -->
+
+            <div class="heart-game">
+
+                <h2>قلب های منو جمع کن ❤️</h2>
+
+                <p>همه قلب ها رو جمع کن تا یه راز برات باز بشه...</p>
+
+                <div id="game-score">قلب ها: 0 از 10</div>
+
+                <div id="game-area">
+                    <div id="heart-basket">💜</div>
+                </div>
+
+                <div id="game-message" class="hidden">
+                    <h2>یه خاطره از قلبم...</h2>
+                    <p>
+                        اون شب که از هم جدا شدیم حسمو فهمیدم
+                        و فهمیدم که تورو واقعا دوست داشتم
+                        و تاحالا این حس رو تجربه نکرده بودم.
+                    </p>
+                </div>
+
+            </div>
+            <div class="couple-scene">
+
+                <h2>اینجا دنیای ماست...</h2>
+
+                <div class="couple-art" id="couple-art">
+
+                    <img id="couple-start" src="our-world-start.png" alt="ما دوتا زیر آسمون پرستاره">
+
+                    <img id="couple-hug" src="our-world-hug.png" alt="لحظه بغل کردن ما" class="hidden">
+
+                </div>
+
+                <button id="hug-btn">
+                    روی ما کلیک کن ❤️
+                </button>
+
+                <div id="birthday-hug-message" class="hidden">
+                    تولدت مبارک بالشت من! ❤️
+                    <p>امیدوارم همیشه کنار هم خوشحال باشیم.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
